@@ -1,7 +1,7 @@
 'use strict';
 // Only the public map is cached. Journal progress stays on this device.
-const prefix='winter-duo-20261217-', cacheName=prefix+'park-13-v1';
-const urls=['./park.html','./park.webp','./park-card.png','./thumb.png'].map(x=>new URL(x,self.registration.scope).href);
+const prefix='winter-duo-20261217-', cacheName=prefix+'shows-photos-v1';
+const urls=['./show.html','./park.webp','./show-card.png','./thumb.png'].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
   await cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})));
@@ -17,7 +17,7 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET')return;
   const u=new URL(req.url);
   u.search='';u.hash='';
-  if(u.href===self.registration.scope+'index.html'||u.href===self.registration.scope+'route.html'||u.href===self.registration.scope+'0800.html'||u.href===self.registration.scope)u.href=urls[0];
+  if(u.href===self.registration.scope+'park.html'||u.href===self.registration.scope+'index.html'||u.href===self.registration.scope+'route.html'||u.href===self.registration.scope+'0800.html'||u.href===self.registration.scope)u.href=urls[0];
   if(!urls.includes(u.href))return;
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName);
